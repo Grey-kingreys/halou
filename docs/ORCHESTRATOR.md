@@ -2,11 +2,11 @@
 
 Généré par le skill `bootstrap-orchestrateur` v3. Relancer le skill réécrit ce fichier, **sauf** la section « Spécificités du projet » en fin de fichier : c'est là que vont les ajustements propres au projet.
 
-Audience: mixte par surface (app mobile : non-dev, contributeurs grand public ; plateforme web : non-dev, administrateurs et collaborateurs ; API : dev)
+Audience: mixte par surface (PWA : non-dev, contributeurs grand public, y compris non alphabétisés ; plateforme web : non-dev, administrateurs et collaborateurs ; API : dev)
 Maturité: création (anti-slop préventif)
-Langues: interface en français (app mobile et plateforme web ; les contributeurs parlent pular, soussou ou malinké dans les enregistrements) ; code, identifiants et commentaires en anglais ; docs, plans et échanges en français
+Langues: plateforme web en français ; PWA d'abord vocale dans la langue choisie (pular, soussou, malinké), texte d'appoint en français ; code, identifiants et commentaires en anglais ; docs, plans et échanges en français
 Parallélisme: 1 (tâche(s) orchestrée(s) à la fois, voir section 10)
-Branches: type/scope (feat, fix, refactor, chore, docs, test), en anglais et en minuscules, dans le dépôt de la brique concernée (api, web, mobile ou kumakaan), depuis dev à jour ; PR vers `dev`
+Branches: aucune branche de tâche : commits directement sur `main` dans le dépôt de la brique concernée (api, web, pwa, mobile ou kumakaan), sans PR ; voir la dérogation en section 14
 
 ---
 
@@ -301,19 +301,26 @@ Le filet du `pre-commit` contrôle les tirets des lignes ajoutées de l'index, q
 <!-- specifique:start -->
 Ajustements propres au projet (termes interdits supplémentaires, vocabulaire utilisateur, exceptions). Cette section est conservée quand le skill est relancé.
 
+### Dérogation : commits directs sur main (prioritaire sur les sections 10 et 11)
+
+- La branche d'intégration est `main`. Il n'y a ni branche de tâche ni PR : une tâche validée est commitée puis poussée directement sur `main` du dépôt de sa brique, selon les autorisations de `ACTIVE.md`.
+- La ligne `Branches:` de `ACTIVE.md` vaut `main` pendant un run.
+- Un commit par tâche et par dépôt touché, message `type: description` en anglais, sans aucune mention de Claude ni ligne Co-Authored-By.
+- Avant chaque push : contrôle des secrets, les dépôts sont publics.
+
 ### Organisation en plusieurs dépôts
 
-- `kumakaan/` est le dépôt parent (docs, protocole, hooks). `api/`, `web/` et `mobile/` sont chacun un dépôt à part, référencé par le parent (sous-module).
-- Une tâche de code travaille dans le dépôt de sa brique : sa branche y est créée depuis le `dev` de ce dépôt, et sa PR vise ce même `dev`. Une tâche qui touche deux briques donne deux branches et deux PR, listées toutes les deux sur la ligne `Branches:` de `ACTIVE.md`.
+- `kumakaan/` est le dépôt parent (docs, protocole, hooks, `docker-compose.yml` de l'ensemble). `api/`, `web/`, `pwa/` et `mobile/` sont chacun un dépôt à part, référencé par le parent (submodule). `mobile/` (Flutter) est en pause : la PWA le remplace pour le moment.
+- Une tâche de code travaille dans le dépôt de sa brique. Une tâche qui touche deux briques donne deux commits, un par dépôt ; le parent avance ensuite la référence des submodules touchés.
 - `ACTIVE.md`, `runs/` et le hook de garde vivent uniquement dans `kumakaan/` : les hooks git de chaque dépôt les retrouvent à partir de leur propre emplacement (`kumakaan/.githooks/`).
 - Chaque dépôt doit pointer vers les hooks communs, après chaque clone : `git -C <brique> config core.hooksPath "<racine absolue de kumakaan>/.githooks"`. Les hooks choisissent les commandes du gate selon la brique (fichier repère `nest-cli.json`, `pubspec.yaml` ou `next.config.ts`).
 - Ouvrir les sessions Claude Code à la racine `kumakaan/` : le hook de garde de Claude n'est chargé que depuis là.
 - Le script `lint` de l'api contient `--fix` : il modifie les fichiers, il ne sert donc jamais de vérification. Le gate utilise `pnpm exec eslint` sans `--fix`.
-- La plateforme web entre dans le gate dès que ses dépendances sont installées : relancer alors le skill pour brancher `tsc --noEmit` et `eslint`.
+- Web et PWA : dépendances installées par `npm ci` ; `tsc --noEmit` et `eslint` sont verts mais pas encore branchés dans les hooks : l'orchestrateur les relance à chaque validation.
 
 ### Vocabulaire utilisateur
 
-App mobile (contributeurs, souvent peu habitués aux applications) : phrases courtes, consignes concrètes, icônes accompagnées de texte.
+PWA (contributeurs, y compris non alphabétisés, souvent peu habitués aux smartphones) : la voix d'abord, dans la langue choisie ; une action principale par écran, très gros boutons, icônes et couleurs reconnaissables ; le texte n'est qu'un appoint court en français pour une personne qui aiderait. Le tableau et la liste ci-dessous s'appliquent à ce texte d'appoint et aux audios d'interface.
 
 | Terme technique (interdit à l'écran) | À employer |
 |---|---|
@@ -326,9 +333,9 @@ App mobile (contributeurs, souvent peu habitués aux applications) : phrases cou
 | reward_event, redemption | points, échanger mes points |
 | contributor, profil utilisateur | vous, votre profil |
 
-Termes interdits supplémentaires (app mobile) : prompt, assignment, recording, upload, sync, synchronisation, Opus, drift, SQLite, PostgreSQL, quota, metadata, dataset, Hugging Face, pending, failed.
+Termes interdits supplémentaires (PWA) : prompt, assignment, recording, upload, sync, synchronisation, Opus, WebM, AAC, IndexedDB, Dexie, service worker, cache, PostgreSQL, quota, metadata, dataset, Hugging Face, pending, failed.
 
 Plateforme web (administrateurs et collaborateurs, non développeurs) : les termes métier quota, export, Hugging Face et metadata.csv sont autorisés car ils nomment ce que l'utilisateur manipule ; les termes interdits de base restent interdits.
 
-Exemple de message d'erreur attendu (mobile) : « Pas de connexion. Votre enregistrement est gardé sur le téléphone et partira dès que le réseau revient. »
+Exemple de message d'erreur attendu (PWA, dit à voix haute et affiché en appoint) : « Pas de connexion. Votre enregistrement est gardé sur le téléphone et partira dès que le réseau revient. »
 <!-- specifique:end -->

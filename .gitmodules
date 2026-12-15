@@ -7,3 +7,6 @@
 [submodule "mobile"]
 	path = mobile
 	url = ../kumakaan-mobile.git
+[submodule "pwa"]
+	path = pwa
+	url = ../kumakaan-pwa.git
