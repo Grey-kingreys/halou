@@ -108,7 +108,7 @@ Les contributions faites sans compte sont gardées. Quand la personne passe en m
 
 - **API-06 Réception des enregistrements (Socle).** Upload idempotent grâce à l'UUID du téléphone, puis stockage du fichier audio.
 - **API-07 Synchronisation (Socle).** Réception des profils, enregistrements et votes faits hors connexion.
-- **API-08 Règle de validation (Socle).** Un enregistrement est validé à deux votes positifs en démo.
+- **API-08 Règle de validation (Socle).** Un enregistrement est validé quand 3 personnes différentes l'ont jugé correct ; il entre alors dans le jeu de données.
 
 ### Comptes et récompenses
 
