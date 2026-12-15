@@ -3,11 +3,11 @@
 # Full test suite, once per push instead of once per task commit.
 set -e
 
-# Test suite of the repo being pushed, picked by marker file (api/, web/ and mobile/
-# are separate repos sharing these hooks). web has no test script yet.
+# Test suite of the repo being pushed, picked by marker file (api/, web/, pwa/ and mobile/
+# are separate repos sharing these hooks). web and pwa have no test script (2026-12-15).
 TOP=$(git rev-parse --show-toplevel)
-if [ -f "$TOP/nest-cli.json" ]; then
-  (cd "$TOP" && pnpm test)
+if [ -f "$TOP/pyproject.toml" ]; then
+  (cd "$TOP" && uv run pytest)
 elif [ -f "$TOP/pubspec.yaml" ]; then
   (cd "$TOP" && flutter test)
 fi

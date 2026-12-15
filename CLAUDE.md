@@ -1,6 +1,6 @@
 # Kumakaan
 
-App de collecte vocale (pular, soussou, malinké) : PWA Next.js pour les contributeurs, pensée d'abord pour les personnes non alphabétisées (parcours simple sans compte, mode Challenger avec compte), plateforme web Next.js pour les administrateurs et collaborateurs, API NestJS. Fonctionnalités : docs/kumakaan-fonctionnalites.md.
+App de collecte vocale (pular, soussou, malinké) : PWA Next.js pour les contributeurs, pensée d'abord pour les personnes non alphabétisées (parcours simple sans compte, mode Challenger avec compte), plateforme web Next.js pour les administrateurs et collaborateurs, API FastAPI. Fonctionnalités : docs/kumakaan-fonctionnalites.md.
 
 `kumakaan/` est le dépôt parent ; `api/`, `web/`, `pwa/` et `mobile/` sont des dépôts séparés qu'il référence (submodules). `mobile/` (Flutter) est en pause : la PWA le remplace pour le moment.
 
@@ -11,7 +11,7 @@ Audience: mixte par surface (PWA : non-dev, contributeurs grand public, y compri
 Maturité: création (anti-slop préventif)
 Langues: plateforme web en français ; PWA d'abord vocale dans la langue choisie (pular, soussou, malinké), texte d'appoint en français ; code, identifiants et commentaires en anglais ; docs, plans et échanges en français
 Parallélisme: 1 ; commits directement sur `main` dans le dépôt de la brique concernée (api, web, pwa, mobile ou kumakaan), sans branche de tâche ni PR ; messages de commit type: description (feat, fix, refactor, chore, docs, test), en anglais
-Gate: mobile `flutter analyze` (pre-commit) ; api `pnpm test` (jest unitaire) ; mobile `flutter test` (pre-push) ; api, web et pwa : `tsc` et `eslint` relancés par l'orchestrateur à chaque validation, pas encore branchés dans les hooks (section 13)
+Gate: pre-commit : mobile `flutter analyze`, api `ruff check` + `ruff format --check`, web et pwa `tsc` + `eslint` ; pre-push : api `pytest`, mobile `flutter test` ; tout est branché dans les hooks, plus de dette (section 13)
 
 Règles contraignantes, détail dans docs/ORCHESTRATOR.md :
 - **Audience** (prioritaire) : avant toute UI, tout texte visible ou message d'erreur, appliquer le régime de l'audience ci-dessus (section 1). Non-dev : vocabulaire utilisateur, erreurs humaines et actionnables, empty states qui guident, preuves exigées.

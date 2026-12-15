@@ -54,9 +54,13 @@ if [ -f "$GUARD" ]; then
 fi
 
 # Static analysis of the repo being committed, picked by marker file.
-# Only commands green at install time (2026-12-15); api tsc/eslint and web are gate debt,
-# see docs/ORCHESTRATOR.md section 13.
+# All commands green at rewire time (2026-12-15), no gate debt left; no --fix on purpose.
+# api (FastAPI, uv): ruff lint then format check. web and pwa (Next.js): tsc then eslint.
 TOP=$(git rev-parse --show-toplevel)
-if [ -f "$TOP/pubspec.yaml" ]; then
+if [ -f "$TOP/pyproject.toml" ]; then
+  (cd "$TOP" && uv run ruff check . && uv run ruff format --check .)
+elif [ -f "$TOP/pubspec.yaml" ]; then
   (cd "$TOP" && flutter analyze)
+elif [ -f "$TOP/next.config.ts" ]; then
+  (cd "$TOP" && npx tsc --noEmit && npx eslint .)
 fi

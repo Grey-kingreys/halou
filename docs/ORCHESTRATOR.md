@@ -214,7 +214,7 @@ Règles :
 
 Dans les deux modes, le chemin absolu du dossier de la tâche va sur la ligne `Dossier de travail:` du fichier de tâche : codeur et vérificateur n'agissent que là, avec des chemins absolus, sans changer de branche.
 
-**Préparation du dossier de travail**, avant le premier dispatch : api `pnpm install --frozen-lockfile` ; mobile `flutter pub get` ; web à définir (aucun fichier de verrouillage pour l'instant : choisir le gestionnaire, pnpm par cohérence avec api, puis verrouiller). En mode 5, chaque fichier `.env` ignoré de l'arbre principal (relevé par `git ls-files --others --ignored --exclude-standard`, modèles exclus) est ensuite relié au même chemin relatif du worktree : lien symbolique d'abord ; sous Windows sans mode développeur, lien physique (`mklink /H`, même disque) ; en dernier recours une copie, signalée car elle ne suit plus l'original. Vérifier le type de lien réellement créé : `ln -s` de Git Bash fait une copie sans prévenir. En mode 1, refaire la préparation après le changement de branche si un fichier de verrouillage des dépendances a changé. **Un échec de préparation ne compte pas comme une tentative** : réseau, relancer ; autre cause, la tâche reste `à faire` et je suis prévenu.
+**Préparation du dossier de travail**, avant le premier dispatch : api `uv sync --frozen` ; web et pwa `npm ci` ; mobile `flutter pub get`. En mode 5, chaque fichier `.env` ignoré de l'arbre principal (relevé par `git ls-files --others --ignored --exclude-standard`, modèles exclus) est ensuite relié au même chemin relatif du worktree : lien symbolique d'abord ; sous Windows sans mode développeur, lien physique (`mklink /H`, même disque) ; en dernier recours une copie, signalée car elle ne suit plus l'original. Vérifier le type de lien réellement créé : `ln -s` de Git Bash fait une copie sans prévenir. En mode 1, refaire la préparation après le changement de branche si un fichier de verrouillage des dépendances a changé. **Un échec de préparation ne compte pas comme une tentative** : réseau, relancer ; autre cause, la tâche reste `à faire` et je suis prévenu.
 
 **Plan** : un fichier de tâche par tâche, indépendantes et checkpointées, chacune avec son type (code ou analyse), son binôme et sa done-condition **vérifiable** (et, pour l'UI, le régime d'audience et le régime visuel).
 
@@ -279,14 +279,14 @@ Les questions parquées sont **groupées** en un seul point de question au proch
 
 ## 13. Gate avant commit
 
-- Tests : api `pnpm test` (jest unitaire) ; mobile `flutter test` ; web aucun test défini (tout vert)
-- Analyse : mobile `flutter analyze` ; api et web en dette, voir ci-dessous (silencieux)
+- Tests : api `uv run pytest` ; mobile `flutter test` ; web et pwa aucun test défini (tout vert)
+- Analyse : api `uv run ruff check .` puis `uv run ruff format --check .` ; web et pwa `npx tsc --noEmit` puis `npx eslint .` ; mobile `flutter analyze` (tout branché dans les hooks)
 - UI non-dev touchée : preuves de la section 1 fournies.
 - Discipline de code satisfaite (section 2).
 - UI touchée : anti-slop respecté (section 3) ; en passe curative, journal fourni.
 - Aucun tiret interdit (hook).
 
-**Dette du gate** : relevé du 2026-12-15 : api `pnpm exec tsc --noEmit` 1 erreur (`test/app.e2e-spec.ts:20`, import de supertest non appelable) ; api `pnpm exec eslint "{src,apps,libs,test}/**/*.ts"` 92 erreurs et 1 avertissement (85 fins de ligne CRLF signalées par prettier, liées à `core.autocrlf=true`, le reste dû au même import supertest) ; api `pnpm test:e2e` 1 test en échec (`request is not a function`, même cause) ; web `tsc --noEmit` et `eslint` non exécutables (dépendances non installées, aucun fichier de verrouillage). Une commande déjà en échec à l'installation n'est **pas** branchée dans les hooks (sinon plus aucun commit ne passerait) : l'orchestrateur la relance quand même à chaque validation, avec la règle « aucune nouvelle erreur par rapport au relevé ». La dette se résorbe par un run dédié, sur ma demande ; une commande revenue au vert est rebranchée dans son hook (livraison de l'installation, avec mon go).
+**Dette du gate** : relevé du 2026-12-15 : dette résorbée. L'api a migré vers FastAPI (55 tests `pytest`, `ruff check` et `ruff format --check` verts) ; web et pwa ont `tsc --noEmit` et `eslint` verts. Tout est branché dans les hooks. Règle générale : une commande déjà en échec à l'installation n'est **pas** branchée dans les hooks (sinon plus aucun commit ne passerait) ; l'orchestrateur la relance quand même à chaque validation, avec la règle « aucune nouvelle erreur par rapport au relevé », et elle est rebranchée une fois revenue au vert, avec mon go.
 
 **Artefacts tolérés** (sorties du gate que git n'ignore pas) : aucun. Les ajouter au `.gitignore` est proposé à l'installation, jamais imposé.
 
@@ -313,10 +313,10 @@ Ajustements propres au projet (termes interdits supplémentaires, vocabulaire ut
 - `kumakaan/` est le dépôt parent (docs, protocole, hooks, `docker-compose.yml` de l'ensemble). `api/`, `web/`, `pwa/` et `mobile/` sont chacun un dépôt à part, référencé par le parent (submodule). `mobile/` (Flutter) est en pause : la PWA le remplace pour le moment.
 - Une tâche de code travaille dans le dépôt de sa brique. Une tâche qui touche deux briques donne deux commits, un par dépôt ; le parent avance ensuite la référence des submodules touchés.
 - `ACTIVE.md`, `runs/` et le hook de garde vivent uniquement dans `kumakaan/` : les hooks git de chaque dépôt les retrouvent à partir de leur propre emplacement (`kumakaan/.githooks/`).
-- Chaque dépôt doit pointer vers les hooks communs, après chaque clone : `git -C <brique> config core.hooksPath "<racine absolue de kumakaan>/.githooks"`. Les hooks choisissent les commandes du gate selon la brique (fichier repère `nest-cli.json`, `pubspec.yaml` ou `next.config.ts`).
+- Chaque dépôt doit pointer vers les hooks communs, après chaque clone : `git -C <brique> config core.hooksPath "<racine absolue de kumakaan>/.githooks"`. Les hooks choisissent les commandes du gate selon la brique (fichier repère `pyproject.toml`, `pubspec.yaml` ou `next.config.ts`).
 - Ouvrir les sessions Claude Code à la racine `kumakaan/` : le hook de garde de Claude n'est chargé que depuis là.
-- Le script `lint` de l'api contient `--fix` : il modifie les fichiers, il ne sert donc jamais de vérification. Le gate utilise `pnpm exec eslint` sans `--fix`.
-- Web et PWA : dépendances installées par `npm ci` ; `tsc --noEmit` et `eslint` sont verts mais pas encore branchés dans les hooks : l'orchestrateur les relance à chaque validation.
+- Le gate n'utilise jamais `--fix` (ni `ruff check --fix`, ni `eslint --fix`) : il ne doit pas modifier les fichiers.
+- Web et PWA : dépendances installées par `npm ci` ; `tsc --noEmit` et `eslint` sont branchés dans le `pre-commit`.
 
 ### Vocabulaire utilisateur
 
