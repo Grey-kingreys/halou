@@ -1,6 +1,6 @@
 # Koumakaan
 
-Collecte vocale en pular, soussou et malinké : API FastAPI, plateforme web Next.js, application des contributeurs (PWA) et application mobile Flutter (en pause). Fonctionnalités : `docs/fonctionnalites.md`.
+Collecte vocale en pular, soussou, malinké et kpelé : API FastAPI, plateforme web Next.js, application des contributeurs (PWA) et application mobile Flutter (en pause). Fonctionnalités : `docs/fonctionnalites.md`.
 
 ## Prérequis
 
@@ -44,7 +44,7 @@ Si un port est déjà pris sur votre machine, changez-le dans `.env` (variables 
 À lancer une fois les services démarrés (jamais automatique, relançable sans doublon) :
 
 ```sh
-docker compose exec api python scripts/init_db.py     # rôles, 3 langues, super-administrateur
+docker compose exec api python scripts/init_db.py     # rôles, 4 langues, super-administrateur
 docker compose exec api python scripts/seed_demo.py   # consignes de démo et compte de démo
 ```
 

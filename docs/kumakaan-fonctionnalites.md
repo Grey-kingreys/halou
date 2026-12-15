@@ -16,7 +16,7 @@ Chaque fonctionnalité porte un identifiant et un niveau.
 
 ## 1. Principes de conception
 
-L'app n'est pas une application classique traduite en pular, soussou et malinké. Elle doit fonctionner même si la personne ne sait ni lire ni écrire, ne connaît pas les smartphones, n'utilise pas de clavier, ne parle pas français et vit dans une zone où Internet est faible ou absent.
+L'app n'est pas une application classique traduite en pular, soussou, malinké et kpelé. Elle doit fonctionner même si la personne ne sait ni lire ni écrire, ne connaît pas les smartphones, n'utilise pas de clavier, ne parle pas français et vit dans une zone où Internet est faible ou absent.
 
 1. **Tout peut être entendu.** Les instructions, les explications et les confirmations sont vocales, dans la langue choisie.
 2. **De très gros boutons.** Une seule action principale par écran, avec des icônes et des couleurs faciles à reconnaître.
@@ -42,7 +42,7 @@ Les contributions faites sans compte sont gardées. Quand la personne passe en m
 
 ## 3. Parcours simple (sans compte)
 
-- **SIM-01 Accueil vocal (Socle).** Trois très gros boutons de couleur (pular, soussou, malinké) s'allument à tour de rôle. Chacun prononce son nom dans sa langue au moment où il s'allume (« Pular », « Sosso », « Maninka »), en boucle. Un appui choisit la langue.
+- **SIM-01 Accueil vocal (Socle).** Quatre très gros boutons de couleur (pular, soussou, malinké, kpelé) s'allument à tour de rôle. Chacun prononce son nom dans sa langue au moment où il s'allume (« Pular », « Sosso », « Maninka »), en boucle. Un appui choisit la langue.
 - **SIM-02 Consentement vocal (Socle).** Après le choix de la langue, l'app explique le consentement à voix haute dans cette langue. Un gros bouton vert accepte, un gros bouton rouge refuse. Le bouton vert peut aussi répéter l'explication par un appui long. L'app garde la version du consentement entendue et sa date.
 - **SIM-03 Consentement dit à voix haute (Bonus).** La personne dit « oui » dans sa langue, et cet enregistrement sert de preuve du consentement.
 - **SIM-04 Identifiant anonyme (Socle).** L'app crée un identifiant sur le téléphone, sans nom, sans numéro et sans réseau.
@@ -76,7 +76,7 @@ Les contributions faites sans compte sont gardées. Quand la personne passe en m
 - **MOB-03 File d'envoi (Socle).** Les enregistrements sont faits avec l'API MediaRecorder du navigateur, en Opus (WebM) sur Chrome Android et en AAC sur Safari iPhone. Ils sont rangés dans une file d'attente dans IndexedDB, envoyée dès que la connexion revient.
 - **MOB-04 Suivi des envois (Socle).** Une icône simple montre si chaque enregistrement est sur le téléphone, en attente ou envoyé.
 - **MOB-05 Envoi sans doublon (Socle).** Chaque enregistrement porte un UUID créé sur le téléphone, pour qu'un envoi coupé puis relancé ne crée pas de doublon.
-- **MOB-06 Audios d'interface en cache (Socle).** Toutes les phrases de l'interface sont des fichiers audio dans les trois langues, mis en cache par le service worker dès la première visite pour fonctionner hors connexion.
+- **MOB-06 Audios d'interface en cache (Socle).** Toutes les phrases de l'interface sont des fichiers audio dans les quatre langues, mis en cache par le service worker dès la première visite pour fonctionner hors connexion.
 - **MOB-07 Installation sur l'écran d'accueil (Socle).** La PWA s'installe depuis le navigateur avec son icône et s'ouvre en plein écran, comme une app. Le message d'installation est aussi dit à voix haute.
 - **MOB-08 Autorisation du micro guidée (Socle).** Juste avant que le navigateur demande l'accès au micro, l'app explique à la voix qu'il faut appuyer sur le bouton « Autoriser », puisque cette fenêtre du navigateur est écrite.
 
@@ -158,4 +158,4 @@ Les tables sont les mêmes dans le navigateur du téléphone (IndexedDB, par exe
 
 Le parcours simple ne marche que si les audios existent. Il faut un locuteur de chaque langue pour enregistrer environ vingt phrases d'interface, par exemple le nom de la langue, le message de bienvenue, l'explication du consentement, « Appuyez pour parler », « Écoutez votre voix », « Gardez ou recommencez », « Merci, c'est enregistré », « Pas de réseau, on enverra plus tard », « Écoutez cette voix, est-elle correcte ? » et l'invitation Challenger.
 
-Il faut aussi enregistrer les consignes des 30 missions de démo dans les trois langues. C'est la première tâche de l'équipe chargée des voix.
+Il faut aussi enregistrer les consignes des 30 missions de démo dans les quatre langues. C'est la première tâche de l'équipe chargée des voix.

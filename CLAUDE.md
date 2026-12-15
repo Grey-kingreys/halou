@@ -1,6 +1,6 @@
 # Koumakaan
 
-App de collecte vocale (pular, soussou, malinké) : PWA Next.js pour les contributeurs, pensée d'abord pour les personnes non alphabétisées (parcours simple sans compte, mode Challenger avec compte), plateforme web Next.js pour les administrateurs et collaborateurs, API FastAPI. Fonctionnalités : docs/kumakaan-fonctionnalites.md.
+App de collecte vocale (pular, soussou, malinké, kpelé) : PWA Next.js pour les contributeurs, pensée d'abord pour les personnes non alphabétisées (parcours simple sans compte, mode Challenger avec compte), plateforme web Next.js pour les administrateurs et collaborateurs, API FastAPI. Fonctionnalités : docs/kumakaan-fonctionnalites.md.
 
 `kumakaan/` est le dépôt parent ; `api/`, `web/`, `pwa/` et `mobile/` sont des dépôts séparés qu'il référence (submodules). `mobile/` (Flutter) est en pause : la PWA le remplace pour le moment.
 
@@ -9,14 +9,14 @@ App de collecte vocale (pular, soussou, malinké) : PWA Next.js pour les contrib
 
 Audience: mixte par surface (PWA : non-dev, contributeurs grand public, y compris non alphabétisés ; plateforme web : non-dev, administrateurs et collaborateurs ; API : dev)
 Maturité: création (anti-slop préventif)
-Langues: plateforme web en français ; PWA d'abord vocale dans la langue choisie (pular, soussou, malinké), texte d'appoint en français ; code, identifiants et commentaires en anglais ; docs, plans et échanges en français
+Langues: plateforme web en français ; PWA d'abord vocale dans la langue choisie (pular, soussou, malinké, kpelé), texte d'appoint en français ; code, identifiants et commentaires en anglais ; docs, plans et échanges en français
 Parallélisme: 1 ; commits directement sur `main` dans le dépôt de la brique concernée (api, web, pwa, mobile ou kumakaan), sans branche de tâche ni PR ; messages de commit type: description (feat, fix, refactor, chore, docs, test), en anglais
 Gate: pre-commit : mobile `flutter analyze`, api `ruff check` + `ruff format --check`, web et pwa `tsc` + `eslint` ; pre-push : api `pytest`, mobile `flutter test` ; tout est branché dans les hooks, plus de dette (section 13)
 
 Règles contraignantes, détail dans docs/ORCHESTRATOR.md :
 - **Audience** (prioritaire) : avant toute UI, tout texte visible ou message d'erreur, appliquer le régime de l'audience ci-dessus (section 1). Non-dev : vocabulaire utilisateur, erreurs humaines et actionnables, empty states qui guident, preuves exigées.
 - **Code** : réutiliser l'existant > ranger au bon endroit > n'abstraire qu'à la règle de trois. Jamais de refactor non demandé.
-- **Visuel** : tokens, échelles restreintes, pas de « boîte dans une boîte », WCAG AA, tous les thèmes. Charte Koumakaan en accent (D49, D52) : fond blanc, mode clair par défaut, sombre sur choix explicite ; vert #0C5A3B pour l’action principale, doré pour badges et progression, couleurs de la Guinée pour les états, aucun grand aplat vert foncé.
+- **Visuel** : tokens, échelles restreintes, pas de « boîte dans une boîte », WCAG AA, tous les thèmes. Charte officielle Koumakaan en accent (D54, D52) : fond blanc, mode clair par défaut, sombre sur choix explicite ; vert foncé #0B6B12 pour l’action principale, vert clair #229C17, jaune or #FECF06, jaune #FEC305 et orange #FDA604 pour badges, progression et accents (texte foncé dessus), rouge réservé aux erreurs et états destructifs, aucun grand aplat vert foncé.
 - **Typographie** : jamais de tiret cadratin ni demi-cadratin (hook actif).
 - **Langues** : code, identifiants et commentaires en anglais.
 - **Multi-tâches** : lire docs/plans/ACTIVE.md d'abord s'il existe (état local, non versionné), puis seulement le fichier de la prochaine tâche. Tâche unique ou petite : travailler directement.
