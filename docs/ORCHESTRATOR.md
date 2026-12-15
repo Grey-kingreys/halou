@@ -1,4 +1,4 @@
-# Protocole orchestrateur - Halou
+# Protocole orchestrateur - Kumakaan
 
 Généré par le skill `bootstrap-orchestrateur` v3. Relancer le skill réécrit ce fichier, **sauf** la section « Spécificités du projet » en fin de fichier : c'est là que vont les ajustements propres au projet.
 
@@ -6,7 +6,7 @@ Audience: mixte par surface (app mobile : non-dev, contributeurs grand public ; 
 Maturité: création (anti-slop préventif)
 Langues: interface en français (app mobile et plateforme web ; les contributeurs parlent pular, soussou ou malinké dans les enregistrements) ; code, identifiants et commentaires en anglais ; docs, plans et échanges en français
 Parallélisme: 1 (tâche(s) orchestrée(s) à la fois, voir section 10)
-Branches: type/scope (feat, fix, refactor, chore, docs, test), en anglais et en minuscules, dans le dépôt de la brique concernée (api, web, mobile ou halou), depuis dev à jour ; PR vers `dev`
+Branches: type/scope (feat, fix, refactor, chore, docs, test), en anglais et en minuscules, dans le dépôt de la brique concernée (api, web, mobile ou kumakaan), depuis dev à jour ; PR vers `dev`
 
 ---
 
@@ -200,7 +200,7 @@ Règles :
 
 ## 10. Boucle d'exécution
 
-**Prérequis avant tout run** (modes 1 et 5) : l'installation de l'orchestrateur est **mergée dans la branche d'intégration**. Fichiers d'installation (dépôt racine halou) : `CLAUDE.md`, `.gitignore`, `.gitattributes`, `docs/ORCHESTRATOR.md`, `docs/plans/_templates/ACTIVE.md`, `docs/plans/_templates/task.md`, `docs/plans/_templates/decisions.md`, `docs/plans/archive/.gitkeep`, `.claude/settings.json`, `.claude/hooks/orchestrator-guard.mjs`, `.claude/agents/implementeur-dur.md`, `.claude/agents/implementeur-specifie.md`, `.claude/agents/mecanique.md`, `.claude/agents/verificateur.md`, `.githooks/pre-commit`, `.githooks/pre-push`. Après `git fetch origin`, trois contrôles sur cette liste exacte : (1) présence, `git ls-tree -r --name-only origin/<intégration> -- <liste>` renvoie chacun des fichiers ; (2) identité, `git diff --quiet origin/<intégration> -- <liste>` ; (3) rien en attente, `git status --porcelain --untracked-files=all -- <liste>` est vide. Et `git config core.hooksPath` renvoie un chemin absolu. Sinon, une branche de tâche créée depuis la branche d'intégration n'aurait ni hooks, ni agents, ni protocole (et en mode 1, changer de branche les retirerait du disque). Si ce n'est pas le cas, proposer la procédure ci-dessous et attendre mon go.
+**Prérequis avant tout run** (modes 1 et 5) : l'installation de l'orchestrateur est **mergée dans la branche d'intégration**. Fichiers d'installation (dépôt racine kumakaan) : `CLAUDE.md`, `.gitignore`, `.gitattributes`, `docs/ORCHESTRATOR.md`, `docs/plans/_templates/ACTIVE.md`, `docs/plans/_templates/task.md`, `docs/plans/_templates/decisions.md`, `docs/plans/archive/.gitkeep`, `.claude/settings.json`, `.claude/hooks/orchestrator-guard.mjs`, `.claude/agents/implementeur-dur.md`, `.claude/agents/implementeur-specifie.md`, `.claude/agents/mecanique.md`, `.claude/agents/verificateur.md`, `.githooks/pre-commit`, `.githooks/pre-push`. Après `git fetch origin`, trois contrôles sur cette liste exacte : (1) présence, `git ls-tree -r --name-only origin/<intégration> -- <liste>` renvoie chacun des fichiers ; (2) identité, `git diff --quiet origin/<intégration> -- <liste>` ; (3) rien en attente, `git status --porcelain --untracked-files=all -- <liste>` est vide. Et `git config core.hooksPath` renvoie un chemin absolu. Sinon, une branche de tâche créée depuis la branche d'intégration n'aurait ni hooks, ni agents, ni protocole (et en mode 1, changer de branche les retirerait du disque). Si ce n'est pas le cas, proposer la procédure ci-dessous et attendre mon go.
 
 **Livrer l'installation** (une seule fois, avec mon go) : branche de maintenance selon la convention (ex. `chore/orchestrator`) depuis la branche d'intégration à jour, commit ciblé des fichiers d'installation, push, PR vers la branche d'intégration. Jamais de commit direct sur la branche d'intégration.
 
@@ -303,11 +303,11 @@ Ajustements propres au projet (termes interdits supplémentaires, vocabulaire ut
 
 ### Organisation en plusieurs dépôts
 
-- `halou/` est le dépôt parent (docs, protocole, hooks). `api/`, `web/` et `mobile/` sont chacun un dépôt à part, référencé par le parent (sous-module).
+- `kumakaan/` est le dépôt parent (docs, protocole, hooks). `api/`, `web/` et `mobile/` sont chacun un dépôt à part, référencé par le parent (sous-module).
 - Une tâche de code travaille dans le dépôt de sa brique : sa branche y est créée depuis le `dev` de ce dépôt, et sa PR vise ce même `dev`. Une tâche qui touche deux briques donne deux branches et deux PR, listées toutes les deux sur la ligne `Branches:` de `ACTIVE.md`.
-- `ACTIVE.md`, `runs/` et le hook de garde vivent uniquement dans `halou/` : les hooks git de chaque dépôt les retrouvent à partir de leur propre emplacement (`halou/.githooks/`).
-- Chaque dépôt doit pointer vers les hooks communs, après chaque clone : `git -C <brique> config core.hooksPath "<racine absolue de halou>/.githooks"`. Les hooks choisissent les commandes du gate selon la brique (fichier repère `nest-cli.json`, `pubspec.yaml` ou `next.config.ts`).
-- Ouvrir les sessions Claude Code à la racine `halou/` : le hook de garde de Claude n'est chargé que depuis là.
+- `ACTIVE.md`, `runs/` et le hook de garde vivent uniquement dans `kumakaan/` : les hooks git de chaque dépôt les retrouvent à partir de leur propre emplacement (`kumakaan/.githooks/`).
+- Chaque dépôt doit pointer vers les hooks communs, après chaque clone : `git -C <brique> config core.hooksPath "<racine absolue de kumakaan>/.githooks"`. Les hooks choisissent les commandes du gate selon la brique (fichier repère `nest-cli.json`, `pubspec.yaml` ou `next.config.ts`).
+- Ouvrir les sessions Claude Code à la racine `kumakaan/` : le hook de garde de Claude n'est chargé que depuis là.
 - Le script `lint` de l'api contient `--fix` : il modifie les fichiers, il ne sert donc jamais de vérification. Le gate utilise `pnpm exec eslint` sans `--fix`.
 - La plateforme web entre dans le gate dès que ses dépendances sont installées : relancer alors le skill pour brancher `tsc --noEmit` et `eslint`.
 

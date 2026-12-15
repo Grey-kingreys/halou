@@ -1,4 +1,4 @@
-# ACTIVE - Halou
+# ACTIVE - Kumakaan
 
 Index du run orchestré en cours. 150 lignes max. Protocole : docs/ORCHESTRATOR.md, section 9.
 Reprise : lire ce fichier, puis seulement le fichier de la prochaine tâche.

@@ -1,8 +1,8 @@
-# Halou
+# Kumakaan
 
 App de collecte vocale (pular, soussou, malinké) : app mobile Flutter pour les contributeurs, plateforme web Next.js pour les administrateurs et collaborateurs, API NestJS. Fonctionnalités : docs/fonctionnalites.md.
 
-`halou/` est le dépôt parent ; `api/`, `web/` et `mobile/` sont des dépôts séparés qu'il référence.
+`kumakaan/` est le dépôt parent ; `api/`, `web/` et `mobile/` sont des dépôts séparés qu'il référence.
 
 <!-- orchestrator:start v3 -->
 ## Règles du projet et orchestrateur
@@ -10,7 +10,7 @@ App de collecte vocale (pular, soussou, malinké) : app mobile Flutter pour les 
 Audience: mixte par surface (app mobile : non-dev, contributeurs grand public ; plateforme web : non-dev, administrateurs et collaborateurs ; API : dev)
 Maturité: création (anti-slop préventif)
 Langues: interface en français (app mobile et plateforme web ; les contributeurs parlent pular, soussou ou malinké dans les enregistrements) ; code, identifiants et commentaires en anglais ; docs, plans et échanges en français
-Parallélisme: 1 ; branches : type/scope (feat, fix, refactor, chore, docs, test), en anglais et en minuscules, dans le dépôt de la brique concernée (api, web, mobile ou halou), depuis dev à jour, PR vers `dev`
+Parallélisme: 1 ; branches : type/scope (feat, fix, refactor, chore, docs, test), en anglais et en minuscules, dans le dépôt de la brique concernée (api, web, mobile ou kumakaan), depuis dev à jour, PR vers `dev`
 Gate: mobile `flutter analyze` ; api et web en dette, voir section 13 (pre-commit) ; api `pnpm test` (jest unitaire) ; mobile `flutter test` ; web aucun test défini (pre-push)
 
 Règles contraignantes, détail dans docs/ORCHESTRATOR.md :
