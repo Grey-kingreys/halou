@@ -1,0 +1,8 @@
+# Secrets
+.env
+.env.*
+
+# Orchestrator local state (docs/ORCHESTRATOR.md section 9)
+docs/plans/ACTIVE.md
+docs/plans/runs/
+.claude/worktrees/
