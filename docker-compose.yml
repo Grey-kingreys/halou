@@ -1,0 +1,120 @@
+# Runs the whole Kumakaan stack. Values come from the .env file at the
+# repository root (copy .env.example).
+# The api image is built from api/docker/Dockerfile.api (migrations are applied
+# at container start). api/compose.dev.yml stays the file to use when the API
+# runs on the host machine (uv run uvicorn ...), it only starts PostgreSQL and Redis.
+name: kumakaan
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kumakaan-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_HOST_PORT:-4132}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: kumakaan-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_HOST_PORT:-4179}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit
+    container_name: kumakaan-mailpit
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_UI_HOST_PORT:-4125}:8025"
+      - "${MAILPIT_SMTP_HOST_PORT:-4126}:1025"
+
+  api:
+    build:
+      context: ./api
+      dockerfile: docker/Dockerfile.api
+    container_name: kumakaan-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${API_ENVIRONMENT:-development}
+      SECRET_KEY: ${SECRET_KEY}
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      MEDIA_ROOT: /app/media
+      RECORDINGS_ROOT: /app/storage/recordings
+      CORS_ORIGINS: '["http://localhost:${WEB_HOST_PORT:-4101}","http://localhost:${PWA_HOST_PORT:-4102}"]'
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+      # Mailpit, ready for when the API sends emails (it has no SMTP setting yet).
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+    ports:
+      - "${API_HOST_PORT:-4100}:8000"
+    volumes:
+      - media:/app/media
+      - recordings:/app/storage/recordings
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/health/live')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  web:
+    build:
+      context: ./web
+    container_name: kumakaan-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      API_BASE_URL: http://api:8000
+    ports:
+      - "${WEB_HOST_PORT:-4101}:4101"
+
+  pwa:
+    build:
+      context: ./pwa
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${PUBLIC_API_BASE_URL}
+    container_name: kumakaan-pwa
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${PWA_HOST_PORT:-4102}:4102"
+
+volumes:
+  postgres-data:
+  redis-data:
+  media:
+  recordings:

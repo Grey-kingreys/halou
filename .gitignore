@@ -1,6 +1,7 @@
 # Secrets
 .env
 .env.*
+!.env.example
 
 # Orchestrator local state (docs/ORCHESTRATOR.md section 9)
 docs/plans/ACTIVE.md
