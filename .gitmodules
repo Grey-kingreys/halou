@@ -1,0 +1,9 @@
+[submodule "api"]
+	path = api
+	url = ../halou-api.git
+[submodule "web"]
+	path = web
+	url = ../halou-web.git
+[submodule "mobile"]
+	path = mobile
+	url = ../halou-mobile.git
