@@ -7,14 +7,14 @@ set -e
 # ACTIVE.md accept commits. ACTIVE.md is local (gitignored) and lives in the main
 # worktree: read that copy, so task worktrees see it too. No ACTIVE.md = no run.
 # Targeted bypass of this guard only: ORCH_SKIP_BRANCH_GUARD=1 git commit
-# Halou layout: api/, web/ and mobile/ are separate repos sharing these hooks through an
-# absolute core.hooksPath. The orchestrator state lives in the halou root, the parent
+# Kumakaan layout: api/, web/ and mobile/ are separate repos sharing these hooks through an
+# absolute core.hooksPath. The orchestrator state lives in the kumakaan root, the parent
 # folder of this hooks directory: look there first.
-HALOU_ROOT=$(cd "$(dirname "$0")/.." && pwd)
+KUMAKAAN_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ACTIVE="docs/plans/ACTIVE.md"
 COMMON=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)
-if [ -f "$HALOU_ROOT/$ACTIVE" ]; then
-  ACTIVE="$HALOU_ROOT/$ACTIVE"
+if [ -f "$KUMAKAAN_ROOT/$ACTIVE" ]; then
+  ACTIVE="$KUMAKAAN_ROOT/$ACTIVE"
 elif [ -n "$COMMON" ] && [ -f "$(dirname "$COMMON")/$ACTIVE" ]; then
   ACTIVE="$(dirname "$COMMON")/$ACTIVE"
 fi
@@ -39,7 +39,7 @@ fi
 # forbidden dashes on staged added lines, ACTIVE.md line cap.
 # In a linked worktree the project .claude/ may be absent (gitignored, or simply
 # not checked out): fall back to the guard of the main worktree.
-GUARD="$HALOU_ROOT/.claude/hooks/orchestrator-guard.mjs"
+GUARD="$KUMAKAAN_ROOT/.claude/hooks/orchestrator-guard.mjs"
 [ -f "$GUARD" ] || GUARD=".claude/hooks/orchestrator-guard.mjs"
 if [ ! -f "$GUARD" ]; then
   COMMON=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)
