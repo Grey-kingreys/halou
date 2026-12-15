@@ -1,4 +1,4 @@
-# Kumakaan
+# Koumakaan
 
 Collecte vocale en pular, soussou et malinké : API FastAPI, plateforme web Next.js, application des contributeurs (PWA) et application mobile Flutter (en pause). Fonctionnalités : `docs/fonctionnalites.md`.
 

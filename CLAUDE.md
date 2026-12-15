@@ -1,4 +1,4 @@
-# Kumakaan
+# Koumakaan
 
 App de collecte vocale (pular, soussou, malinké) : PWA Next.js pour les contributeurs, pensée d'abord pour les personnes non alphabétisées (parcours simple sans compte, mode Challenger avec compte), plateforme web Next.js pour les administrateurs et collaborateurs, API FastAPI. Fonctionnalités : docs/kumakaan-fonctionnalites.md.
 
@@ -16,7 +16,7 @@ Gate: pre-commit : mobile `flutter analyze`, api `ruff check` + `ruff format --c
 Règles contraignantes, détail dans docs/ORCHESTRATOR.md :
 - **Audience** (prioritaire) : avant toute UI, tout texte visible ou message d'erreur, appliquer le régime de l'audience ci-dessus (section 1). Non-dev : vocabulaire utilisateur, erreurs humaines et actionnables, empty states qui guident, preuves exigées.
 - **Code** : réutiliser l'existant > ranger au bon endroit > n'abstraire qu'à la règle de trois. Jamais de refactor non demandé.
-- **Visuel** : tokens, échelles restreintes, pas de « boîte dans une boîte », WCAG AA, tous les thèmes.
+- **Visuel** : tokens, échelles restreintes, pas de « boîte dans une boîte », WCAG AA, tous les thèmes. Charte Koumakaan en accent (D49, D52) : fond blanc, mode clair par défaut, sombre sur choix explicite ; vert #0C5A3B pour l’action principale, doré pour badges et progression, couleurs de la Guinée pour les états, aucun grand aplat vert foncé.
 - **Typographie** : jamais de tiret cadratin ni demi-cadratin (hook actif).
 - **Langues** : code, identifiants et commentaires en anglais.
 - **Multi-tâches** : lire docs/plans/ACTIVE.md d'abord s'il existe (état local, non versionné), puis seulement le fichier de la prochaine tâche. Tâche unique ou petite : travailler directement.

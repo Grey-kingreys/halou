@@ -1,6 +1,6 @@
-# KUMAKAAN, la voix de nos langues : fonctionnalités
+# KOUMAKAAN, la voix de nos langues : fonctionnalités
 
-Hackathon Orange Digital Center, Ratoma Cyber, décembre 2026. KUMAKAAN est le nom du prototype.
+Hackathon Orange Digital Center, Ratoma Cyber, décembre 2026. KOUMAKAAN est le nom du prototype.
 
 Ce document pose les bases de l'architecture et du plan. Il reprend toutes les fonctionnalités déjà définies et ajoute une expérience pensée d'abord pour les personnes non alphabétisées.
 
