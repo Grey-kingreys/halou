@@ -160,3 +160,18 @@ Utilisez le port **587 avec STARTTLS** : `SMTP_PORT=587` et `SMTP_STARTTLS=true`
 - **Redéploiement** : un nouveau déploiement de l'api applique automatiquement les migrations au démarrage. Redéployez web et pwa en gardant les mêmes arguments de build. Ne changez jamais le nom des volumes.
 - **Sauvegardes à planifier** : la base PostgreSQL (sauvegarde planifiée de Dokploy vers un stockage externe) et les volumes `/app/media` et `/app/storage/recordings`. Les voix sont irremplaçables : testez au moins une fois la restauration.
 - **Changement de secret** : changer `SECRET_KEY` déconnecte tous les comptes, ce qui est sans danger.
+
+## 12. Déploiement automatique (CI/CD)
+
+Chaque dépôt (`api`, `web`, `pwa`) a un workflow GitHub Actions (`.github/workflows/ci.yml`). À chaque push sur `main`, il vérifie le code (api : ruff, tests SQLite puis PostgreSQL ; web et pwa : types et lint), construit l'image Docker, puis, **seulement si tout passe**, demande à Dokploy de redéployer l'application. Un commit qui casse les contrôles n'est donc jamais déployé.
+
+Mise en place, une fois :
+
+1. **Couper le déploiement automatique propre à Dokploy** dans chaque application (onglet General, option Autodeploy désactivée). Sinon Dokploy déploie dès le push, avant les contrôles, et une deuxième fois après.
+2. **Créer une clé d'API Dokploy** : Settings, Profile, API/CLI, Generate. Elle donne accès à tout Dokploy : ne la mettre que dans les secrets GitHub.
+3. **Trouver l'identifiant de chaque application** : il apparaît dans l'adresse de la page de l'application dans Dokploy (`.../application/<applicationId>`).
+4. **Ajouter les secrets GitHub** (Settings, Secrets and variables, Actions) :
+   - au niveau de l'organisation, ou dans chacun des trois dépôts : `DOKPLOY_URL` (adresse du panneau Dokploy, par exemple `https://dokploy.<domaine>`) et `DOKPLOY_API_KEY` ;
+   - dans chaque dépôt : `DOKPLOY_APPLICATION_ID`, l'identifiant de **son** application.
+
+Le suivi se fait dans l'onglet Actions de chaque dépôt (job « deploy »), puis dans l'onglet Deployments de l'application sur Dokploy. Si un secret manque, le job s'arrête avec un message qui le nomme.
