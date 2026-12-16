@@ -85,15 +85,15 @@ Ne définissez **aucune** variable `DEMO_*` (`DEMO_ADMIN_EMAIL`, `DEMO_ADMIN_PAS
 
 Réglez la sonde sur `GET /api/v1/health/live` (vivacité). `/api/v1/health/ready` vérifie aussi la base : utile pour un contrôle manuel.
 
-### Créer le compte administrateur (une seule fois)
+### Compte administrateur et langues (automatique)
 
-Après le premier déploiement réussi, ajoutez temporairement les variables `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12 caractères minimum, secret) et `ADMIN_NAME`, puis ouvrez le terminal du conteneur de l'API dans Dokploy et lancez :
+À chaque démarrage, le conteneur lance `scripts/init_db.py` avant le serveur : il applique les migrations, crée les rôles et les quatre langues manquants, puis le super-administrateur **seulement s'il n'en existe aucun**. Un administrateur existant n'est jamais modifié.
 
-```sh
-python scripts/init_db.py
-```
+Avant le premier déploiement, ajoutez donc les variables `ADMIN_EMAIL`, `ADMIN_PASSWORD` (12 caractères minimum, sans guillemets) et `ADMIN_NAME`. Sans `ADMIN_PASSWORD` sur une base qui n'a encore aucun administrateur, le conteneur s'arrête avec le message « ADMIN_PASSWORD obligatoire hors développement ». Une fois connecté à la plateforme web, retirez `ADMIN_PASSWORD` des variables : les démarrages suivants n'en ont plus besoin.
 
-Le script applique les migrations, crée les rôles, les quatre langues et le super-administrateur. Il peut être relancé sans doublon. La langue Kpelé est créée **inactive** : une langue ne peut être activée que si l'audio de son nom est enregistré. Ajoutez cet audio depuis la plateforme web, puis activez la langue. Une fois l'administrateur créé, retirez `ADMIN_PASSWORD` des variables.
+La langue Kpelé est créée **inactive** : une langue ne peut être activée que si l'audio de son nom est enregistré. Ajoutez cet audio depuis la plateforme web, puis activez la langue.
+
+Pour relancer le script à la main depuis le terminal du conteneur, se placer d'abord dans `/app` : `cd /app && python scripts/init_db.py`.
 
 ## 4. Application web
 
