@@ -39,6 +39,10 @@ Le fichier `.env` n'est pas versionné. Les valeurs de `.env.example` sont des v
 
 Si un port est déjà pris sur votre machine, changez-le dans `.env` (variables `*_HOST_PORT`). Si vous changez le port de l'API, mettez aussi à jour `PUBLIC_API_BASE_URL`, puis relancez avec `--build` (la PWA l'intègre à sa construction).
 
+## Mise en production
+
+Déploiement sur Dokploy (api, web, pwa derrière Traefik) : [docs/deploiement-dokploy.md](docs/deploiement-dokploy.md).
+
 ## Initialisation et données de démonstration
 
 À lancer une fois les services démarrés (jamais automatique, relançable sans doublon) :
