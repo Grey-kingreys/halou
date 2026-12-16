@@ -53,15 +53,17 @@ Saisissez-les dans l'onglet Environnement de l'application :
 | `ENVIRONMENT` | `production` |
 | `DEBUG` | `false` |
 | `SECRET_KEY` | un secret aléatoire d'au moins 32 caractères (64 conseillés), jamais celui du dépôt |
-| `POSTGRES_HOST` | nom d'hôte interne du service PostgreSQL |
-| `POSTGRES_PORT` | `5432` |
-| `POSTGRES_USER` | utilisateur du service PostgreSQL |
-| `POSTGRES_PASSWORD` | mot de passe du service (pas `kumakaan`) |
-| `POSTGRES_DB` | `kumakaan` |
+| `DATABASE_URL_OVERRIDE` | l'URL interne du service PostgreSQL copiée depuis Dokploy, telle quelle (`postgresql://...`) |
 | `REDIS_URL` | `redis://<hôte-interne-redis>:6379/0` |
 | `CORS_ORIGINS` | liste JSON des origines du web et de la PWA, voir section 7 |
 
-En production, l'API refuse de démarrer si `SECRET_KEY` est faible ou par défaut, si `POSTGRES_PASSWORD` est celui du dépôt ou si `DEBUG` est actif. Le message du journal dit laquelle de ces valeurs corriger.
+L'API ajoute elle-même le driver asynchrone (`postgresql+asyncpg://`) : coller l'URL de Dokploy sans la modifier. Si le mot de passe contient `@`, `:`, `/` ou `#`, il doit être encodé dans l'URL ; le plus simple est d'en choisir un sans ces caractères.
+
+Autre possibilité, sans URL : renseigner `POSTGRES_HOST` (nom d'hôte interne), `POSTGRES_PORT` (`5432`), `POSTGRES_USER`, `POSTGRES_PASSWORD` et `POSTGRES_DB` (`kumakaan`). Quand `DATABASE_URL_OVERRIDE` est remplie, ces cinq variables sont ignorées.
+
+Saisir chaque variable sous la forme `NOM=valeur`, sans commentaire en fin de ligne.
+
+En production, l'API refuse de démarrer si `SECRET_KEY` est faible ou par défaut, si le mot de passe de la base (celui de l'URL, ou `POSTGRES_PASSWORD`) est celui du dépôt ou si `DEBUG` est actif. Le message du journal dit laquelle de ces valeurs corriger.
 
 ### Variables recommandées
 
