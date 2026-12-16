@@ -158,7 +158,7 @@ Utilisez le port **587 avec STARTTLS** : `SMTP_PORT=587` et `SMTP_STARTTLS=true`
 ## 11. Redéploiement et sauvegardes
 
 - **Redéploiement** : un nouveau déploiement de l'api applique automatiquement les migrations au démarrage. Redéployez web et pwa en gardant les mêmes arguments de build. Ne changez jamais le nom des volumes.
-- **Sauvegardes à planifier** : la base PostgreSQL (sauvegarde planifiée de Dokploy vers un stockage externe) et les volumes `/app/media` et `/app/storage/recordings`. Les voix sont irremplaçables : testez au moins une fois la restauration.
+- **Sauvegardes** : voir la section 13 (chaque nuit, 14 jours, Cloudflare R2).
 - **Changement de secret** : changer `SECRET_KEY` déconnecte tous les comptes, ce qui est sans danger.
 
 ## 12. Déploiement automatique (CI/CD)
@@ -175,3 +175,16 @@ Mise en place, une fois :
    - dans chaque dépôt : `DOKPLOY_APPLICATION_ID`, l'identifiant de **son** application.
 
 Le suivi se fait dans l'onglet Actions de chaque dépôt (job « deploy »), puis dans l'onglet Deployments de l'application sur Dokploy. Si un secret manque, le job s'arrête avec un message qui le nomme.
+
+## 13. Sauvegardes nocturnes vers Cloudflare R2
+
+Trois sauvegardes, chaque nuit, 14 jours gardés : la base PostgreSQL, le volume `kumakaan-recordings` (voix des contributeurs, irremplaçables) et le volume `kumakaan-media` (guides vocaux, images, noms des langues).
+
+1. **Cloudflare R2** : créer un bucket privé (par exemple `kumakaan-backups`), puis un jeton d'API R2 limité à ce bucket avec la permission « Object Read & Write ». Noter l'Access Key ID, la Secret Access Key et l'endpoint `https://<account-id>.r2.cloudflarestorage.com`.
+2. **Filet de sécurité côté R2** : dans le bucket, onglet Settings, ajouter une règle de cycle de vie qui supprime les objets de plus de 15 jours. La rétention de Dokploy reste la règle principale ; celle-ci garantit que rien ne s'accumule si la suppression de Dokploy échoue.
+3. **Destination Dokploy** : Settings, Destinations, ajouter une destination « S3 Compatible » avec la clé, le secret, le bucket, la région `auto` et l'endpoint R2. Utiliser « Test connection » avant d'enregistrer.
+4. **Base PostgreSQL** : service PostgreSQL, onglet Backups, ajouter une sauvegarde : destination R2, base `kumakaan`, préfixe `postgres/`, planification `0 2 * * *` (2 h du matin, heure du serveur), « Keep the latest » à 14.
+5. **Volumes** : application api, onglet Volume Backups, une sauvegarde par volume : `kumakaan-recordings` (préfixe `recordings/`, planification `30 2 * * *`) et `kumakaan-media` (préfixe `media/`, planification `45 2 * * *`), destination R2, « Keep latest » à 14. Les volume backups ne fonctionnent qu'avec des volumes nommés, pas avec des dossiers du serveur (bind mounts).
+6. **Vérifier** : lancer chaque sauvegarde à la main une première fois (« Run now »), puis contrôler les fichiers dans le bucket R2. Après 15 nuits, vérifier qu'il n'en reste que 14 par préfixe.
+7. **Tester la restauration au moins une fois**, sur une base et un volume de test, jamais directement sur la production. Une sauvegarde jamais restaurée n'est pas une sauvegarde.
+
