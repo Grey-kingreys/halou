@@ -10,7 +10,7 @@ App de collecte vocale (pular, soussou, malinké, kpelé) : PWA Next.js pour les
 Audience: mixte par surface (PWA : non-dev, contributeurs grand public, y compris non alphabétisés ; plateforme web : non-dev, administrateurs et collaborateurs ; API : dev)
 Maturité: création (anti-slop préventif)
 Langues: plateforme web en français ; PWA d'abord vocale dans la langue choisie (pular, soussou, malinké, kpelé), texte d'appoint en français ; code, identifiants et commentaires en anglais ; docs, plans et échanges en français
-Parallélisme: 1 ; commits directement sur `main` dans le dépôt de la brique concernée (api, web, pwa, mobile ou kumakaan), sans branche de tâche ni PR ; messages de commit type: description (feat, fix, refactor, chore, docs, test), en anglais
+Parallélisme: 1 ; jamais de push direct sur `main` : une branche et une PR par sujet vers `main` du dépôt de la brique concernée (api, web, pwa, mobile ou kumakaan), fusionnée seulement sur mon go (D98) ; messages de commit type: description (feat, fix, refactor, chore, docs, test), en anglais
 Gate: pre-commit : mobile `flutter analyze`, api `ruff check` + `ruff format --check`, web et pwa `tsc` + `eslint` ; pre-push : api `pytest`, mobile `flutter test` ; tout est branché dans les hooks, plus de dette (section 13)
 
 Règles contraignantes, détail dans docs/ORCHESTRATOR.md :
@@ -21,5 +21,5 @@ Règles contraignantes, détail dans docs/ORCHESTRATOR.md :
 - **Langues** : code, identifiants et commentaires en anglais.
 - **Multi-tâches** : lire docs/plans/ACTIVE.md d'abord s'il existe (état local, non versionné), puis seulement le fichier de la prochaine tâche. Tâche unique ou petite : travailler directement.
 - **Binôme** : chaque tâche orchestrée reçoit deux agents, les moins chers capables. Code : un codeur puis un vérificateur. Analyse : deux analystes indépendants. L'orchestrateur vérifie lui-même avant de conclure.
-- **Livraison** : tâche complète → rapport, puis attente de mon go pour commit et push sur `main`, sauf autorisation notée dans ACTIVE.md. Hors run, jamais de commit sans demande.
+- **Livraison** : tâche complète → rapport, puis branche poussée et PR vers `main` ; attente de mon go avant toute fusion, car une fusion sur `main` met en production. Hors run, jamais de commit sans demande.
 <!-- orchestrator:end -->

@@ -6,7 +6,7 @@ Audience: mixte par surface (PWA : non-dev, contributeurs grand public, y compri
 Maturité: création (anti-slop préventif)
 Langues: plateforme web en français ; PWA d'abord vocale dans la langue choisie (pular, soussou, malinké), texte d'appoint en français ; code, identifiants et commentaires en anglais ; docs, plans et échanges en français
 Parallélisme: 1 (tâche(s) orchestrée(s) à la fois, voir section 10)
-Branches: aucune branche de tâche : commits directement sur `main` dans le dépôt de la brique concernée (api, web, pwa, mobile ou kumakaan), sans PR ; voir la dérogation en section 14
+Branches: une branche par sujet (`feat/`, `fix/`, `refactor/`, `chore/`, `docs/`, `test/`) depuis `main` à jour, dans le dépôt de la brique concernée (api, web, pwa, mobile ou kumakaan), puis une PR vers `main` ; voir la section 14
 
 ---
 
@@ -301,10 +301,11 @@ Le filet du `pre-commit` contrôle les tirets des lignes ajoutées de l'index, q
 <!-- specifique:start -->
 Ajustements propres au projet (termes interdits supplémentaires, vocabulaire utilisateur, exceptions). Cette section est conservée quand le skill est relancé.
 
-### Dérogation : commits directs sur main (prioritaire sur les sections 10 et 11)
+### Livraison par PR (D98, prioritaire sur les sections 10 et 11)
 
-- La branche d'intégration est `main`. Il n'y a ni branche de tâche ni PR : une tâche validée est commitée puis poussée directement sur `main` du dépôt de sa brique, selon les autorisations de `ACTIVE.md`.
-- La ligne `Branches:` de `ACTIVE.md` vaut `main` pendant un run.
+- La branche d'intégration est `main`. Jamais de push direct dessus : une fusion sur `main` met en production. Chaque sujet a sa branche et sa PR, pour pouvoir l'annuler seul en cas de problème.
+- Une tâche validée est commitée et poussée sur sa branche, puis une PR est ouverte vers `main` du dépôt de sa brique. La fusion se fait seulement sur mon go, CI verte, après mon essai local (D88).
+- La ligne `Branches:` de `ACTIVE.md` liste les branches du run.
 - Un commit par tâche et par dépôt touché, message `type: description` en anglais, sans aucune mention de Claude ni ligne Co-Authored-By.
 - Avant chaque push : contrôle des secrets, les dépôts sont publics.
 
