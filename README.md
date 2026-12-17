@@ -43,6 +43,8 @@ Si un port est déjà pris sur votre machine, changez-le dans `.env` (variables 
 
 Déploiement sur Dokploy (api, web, pwa derrière Traefik) : [docs/deploiement-dokploy.md](docs/deploiement-dokploy.md).
 
+État du projet, travaux en attente, décisions ouvertes et reprise sur un autre ordinateur : [docs/etat-du-projet.md](docs/etat-du-projet.md).
+
 ## Initialisation et données de démonstration
 
 À lancer une fois les services démarrés (jamais automatique, relançable sans doublon) :

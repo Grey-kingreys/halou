@@ -1,6 +1,6 @@
 # Koumakaan
 
-App de collecte vocale (pular, soussou, malinké, kpelé) : PWA Next.js pour les contributeurs, pensée d'abord pour les personnes non alphabétisées (parcours simple sans compte, mode Challenger avec compte), plateforme web Next.js pour les administrateurs et collaborateurs, API FastAPI. Fonctionnalités : docs/kumakaan-fonctionnalites.md.
+App de collecte vocale (pular, soussou, malinké, kpelé) : PWA Next.js pour les contributeurs, pensée d'abord pour les personnes non alphabétisées (parcours simple sans compte, mode Challenger avec compte), plateforme web Next.js pour les administrateurs et collaborateurs, API FastAPI. Fonctionnalités : docs/kumakaan-fonctionnalites.md. Reprise du projet (autre session ou autre ordinateur) : lire d'abord docs/etat-du-projet.md, puis le journal des décisions.
 
 `kumakaan/` est le dépôt parent ; `api/`, `web/`, `pwa/` et `mobile/` sont des dépôts séparés qu'il référence (submodules). `mobile/` (Flutter) est en pause : la PWA le remplace pour le moment.
 

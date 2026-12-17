@@ -50,7 +50,7 @@ Les contributions faites sans compte sont gardées. Quand la personne passe en m
 - **SIM-06 Bouton micro unique (Socle).** Un seul gros bouton micro. Un appui commence l'enregistrement, un second appui l'arrête. L'app fait réécouter l'enregistrement automatiquement.
 - **SIM-07 Garder ou recommencer (Socle).** Deux gros boutons avec icônes, une coche pour garder et une flèche pour recommencer, chacun annoncé à la voix.
 - **SIM-08 Confirmations sonores (Socle).** Chaque action est confirmée par un son et une phrase dans la langue, par exemple « Merci, c'est enregistré ».
-- **SIM-09 Écouter et juger (Socle).** La personne écoute la voix de quelqu'un d'autre dans sa langue et répond avec deux gros pouces, vers le haut ou vers le bas. La validation devient accessible sans lire.
+- **SIM-09 Écouter et juger (Socle).** La personne écoute la voix de quelqu'un d'autre dans sa langue et répond avec deux gros pouces, vers le haut ou vers le bas. La validation devient accessible sans lire. L'écran montre la mission de la voix (image, texte). Réservé aux comptes Challenger ; chaque voix n'est jugée qu'une fois par personne (D71, D81, D82).
 - **SIM-10 Profil par pictogrammes (Bonus).** Deux questions facultatives posées à la voix, la tranche d'âge et le genre, auxquelles on répond en touchant des pictogrammes. La personne peut passer.
 
 ---
@@ -60,11 +60,12 @@ Les contributions faites sans compte sont gardées. Quand la personne passe en m
 - **CHA-01 Bouton Challenger (Socle).** Un bouton visible en haut de chaque écran invite à « relever le défi ». Un appui explique à la voix ce que le compte apporte.
 - **CHA-02 Création de compte par téléphone ou par email (Socle).** Par défaut, la personne tape son numéro sur un gros clavier de chiffres guidé à la voix. Elle peut aussi choisir de s'inscrire avec son adresse email. Dans les deux cas, un code de confirmation lui est envoyé, par SMS ou par email. En démo, le code par SMS est simulé.
 - **CHA-03 Rattachement des contributions (Socle).** Les enregistrements et votes faits sans compte sont rattachés au nouveau compte, et les points en attente sont crédités.
-- **CHA-04 Profil complet (Socle).** Langue, région, tranche d'âge et genre, renseignés par pictogrammes et à la voix.
+- **CHA-04 Profil complet (Socle).** Un nouveau compte donne son nom, sa tranche d'âge, son genre et sa région, en quatre étapes courtes avec de grands boutons à pictogrammes. Le profil suit la personne sur ses autres téléphones et se modifie dans « Mon profil » (D75, D79).
 - **CHA-05 Points (Socle).** Un enregistrement validé rapporte 10 points et une validation faite en rapporte 2. Les points ne sont crédités qu'à la validation, pour que personne ne gagne en envoyant du bruit.
 - **CHA-06 Série de jours (Socle).** Plusieurs jours consécutifs donnent des points en plus, annoncés à la voix.
-- **CHA-07 Points en attente (Socle).** Hors connexion, les points s'affichent « en attente » jusqu'à leur confirmation par le serveur.
-- **CHA-08 Niveaux et classement par langue (Bonus).** La personne monte de niveau et entend son rang dans sa langue.
+- **CHA-07 Points en attente (Socle).** Les points possibles s'affichent « en attente » jusqu'à la décision : 10 par voix envoyée pas encore tranchée, 2 par vote « oui » pas encore tranché (D83).
+- **CHA-08 Classement (Bonus).** Dans « Mes points », un classement toutes langues, « Cette semaine » et « Depuis le début », avec le prénom et l'initiale de chacun ; tous les comptes y figurent, même à 0 point, et seuls les points gagnés comptent (D80). Les niveaux ne sont pas faits.
+- **CHA-09 Récompenses (Bonus).** Un compte échange ses points contre des offres (crédit, internet...) et suit ses demandes : en cours, reçue, refusée avec points rendus (D84).
 - **CHA-09 Catalogue d'échange (Bonus).** Les points s'échangent contre du crédit ou un forfait, présentés en images. En démo, l'échange est simulé.
 
 ---
@@ -77,17 +78,17 @@ Les contributions faites sans compte sont gardées. Quand la personne passe en m
 - **MOB-04 Suivi des envois (Socle).** Une icône simple montre si chaque enregistrement est sur le téléphone, en attente ou envoyé.
 - **MOB-05 Envoi sans doublon (Socle).** Chaque enregistrement porte un UUID créé sur le téléphone, pour qu'un envoi coupé puis relancé ne crée pas de doublon.
 - **MOB-06 Audios d'interface en cache (Socle).** Toutes les phrases de l'interface sont des fichiers audio dans les quatre langues, mis en cache par le service worker dès la première visite pour fonctionner hors connexion.
-- **MOB-07 Installation sur l'écran d'accueil (Socle).** La PWA s'installe depuis le navigateur avec son icône et s'ouvre en plein écran, comme une app. Le message d'installation est aussi dit à voix haute.
+- **MOB-07 Installation sur l'écran d'accueil (Socle).** La PWA s'installe depuis le navigateur avec son icône et s'ouvre en plein écran, comme une app. Une carte « Installer / Plus tard » l'invite quand le navigateur permet l'installation directe, sans instructions ni voix (D77).
 - **MOB-08 Autorisation du micro guidée (Socle).** Juste avant que le navigateur demande l'accès au micro, l'app explique à la voix qu'il faut appuyer sur le bouton « Autoriser », puisque cette fenêtre du navigateur est écrite.
 
 ---
 
 ## 6. Plateforme web Next.js (administrateurs et collaborateurs)
 
-- **WEB-01 Connexion à deux rôles (Socle).** Un rôle administrateur et un rôle collaborateur.
+- **WEB-01 Connexion à deux rôles (Socle).** Un rôle administrateur et un rôle collaborateur. Un compte est créé sans mot de passe : la personne reçoit un lien d'invitation par email et choisit le sien (D72).
 - **WEB-02 Statistiques (Socle).** Les heures collectées et validées par langue, région, genre, âge et parcours (simple ou Challenger).
 - **WEB-03 Gestion des missions (Socle).** Créer une mission avec une image et sa consigne audio dans chaque langue, et fixer un quota de voix.
-- **WEB-04 Export Hugging Face (Socle).** Télécharger les audios validés avec un fichier metadata.csv.
+- **WEB-04 Données et export Hugging Face (Socle).** La page « Données » montre les voix dans un tableau filtrable et exporte les filtres en cours en CSV ou en ZIP avec les audios et un fichier metadata.csv (D73).
 - **WEB-05 Modération et fraude (Bonus).** Voir les enregistrements signalés, les comptes suspects et les validateurs qui se valident entre eux.
 - **WEB-06 Gestion du catalogue de récompenses (Bonus).** Créer et modifier les offres d'échange.
 - **WEB-07 Espace collaborateur (Maquette).** Un labo, une ONG ou un opérateur écoute des échantillons et lance une campagne payée, par exemple « 50 heures de soussou sur la santé ». Le budget de la campagne finance les récompenses.
