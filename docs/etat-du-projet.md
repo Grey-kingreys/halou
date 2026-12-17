@@ -1,6 +1,6 @@
 # État du projet et reprise
 
-À lire en premier par toute personne ou IA qui reprend Koumakaan (autre session, autre ordinateur). Mis à jour le 17 décembre 2026.
+À lire en premier par toute personne ou IA qui reprend Koumakaan (autre session, autre ordinateur). Mis à jour le 17 décembre 2026 (après la fusion des lots du 16 décembre).
 
 ## Lire dans cet ordre
 
@@ -36,7 +36,7 @@ Contributeurs : Grey-kingreys (orchestration et lots), Alhassane62 et H@ssan_GS 
 - Contrôles avant commit (hooks du dépôt parent, `.githooks`) : api `ruff check` et `ruff format --check` ; web et pwa `tsc` et `eslint`. Avant push : api `pytest`.
 - Pendant un lot, `ACTIVE.md` liste les branches autorisées ; sans lui, aucune restriction.
 - Les types du web et de la pwa sont générés depuis `api/openapi.json` (`npm run api:types`) ; régénérer `openapi.json` avec `uv run python scripts/export_openapi.py` après tout changement de l'api.
-- Migrations : chaîner sur la dernière (`migrations/versions`, dernière à ce jour : 0008, récompenses).
+- Migrations : chaîner sur la dernière (`migrations/versions`, dernière à ce jour : 0009, campagnes de collaborateurs).
 - Messages de commit en anglais (`feat:`, `fix:`...), sans mention de l'IA ni ligne Co-Authored-By. Aucun tiret cadratin ni demi-cadratin.
 
 ## Variables Dokploy à ne pas oublier
@@ -48,9 +48,9 @@ Détail : `docs/deploiement-dokploy.md` et les `.env.example` de chaque dépôt.
 - pwa : `NEXT_PUBLIC_API_BASE_URL` en argument de construction.
 - Saisir chaque variable sous la forme `NOM=valeur`, sans commentaire en fin de ligne ni guillemets.
 
-## En attente de fusion (au 17 décembre)
+## En attente de fusion
 
-- api #14 `feat/une-seule-fois` puis pwa #7 `feat/recompenses-pwa` : une mission et un avis une seule fois par personne (une voix rejetée ou retirée libère la mission), points en attente, classement avec tous les comptes, écran des récompenses et « Mes demandes ».
+Rien au 17 décembre : tous les lots du 16 décembre sont sur `main` et déployés (dont récompenses, une mission une seule fois, points en attente, classement complet). Les campagnes de collaborateurs (api #13, web #7, migration 0009) sont arrivées en parallèle.
 
 ## Décisions encore ouvertes
 
