@@ -6,13 +6,13 @@
 
 1. `CLAUDE.md` : règles du projet (langues, charte, commits, binômes codeur et vérificateur).
 2. Ce fichier : ce qui est en ligne, ce qui attend, ce qui reste à décider.
-3. `docs/plans/runs/2026-12-15-architecture/decisions.md` : toutes les décisions produit (D01 à D84), avec leur raison. Chercher par mot-clé avant de poser une question ou de changer un comportement.
+3. `docs/decisions.md` : toutes les décisions produit et techniques (D01 à D84), avec leur raison. Chercher par mot-clé avant de poser une question ou de changer un comportement ; y ajouter chaque nouvelle décision.
 4. `docs/kumakaan-fonctionnalites.md` : la liste des fonctionnalités.
 5. `docs/deploiement-dokploy.md` : déploiement, CI/CD, sauvegardes, variables.
 6. `docs/ORCHESTRATOR.md` : méthode de travail orchestrée.
 7. Dans le dépôt api : `docs/architecture.md`, `docs/donnees-collectees.md`, `docs/integration-application.md`.
 
-`docs/plans/ACTIVE.md` est volontairement ignoré par git : c'est un état local de l'ordinateur qui travaille. Sur un autre ordinateur il n'existe pas ; ce fichier-ci en tient lieu.
+`docs/plans/ACTIVE.md` et `docs/plans/runs/` sont volontairement ignorés par git : c'est l'état local de l'ordinateur qui travaille. Sur un autre ordinateur ils n'existent pas ; ce fichier-ci et `docs/decisions.md` en tiennent lieu.
 
 ## Ce qui est en ligne
 
