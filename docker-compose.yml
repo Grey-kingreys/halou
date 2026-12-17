@@ -72,6 +72,8 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-}
       DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-}
+      DEMO_COLLABORATOR_EMAIL: ${DEMO_COLLABORATOR_EMAIL:-collaborateur@kumakaan.gn}
+      DEMO_COLLABORATOR_PASSWORD: ${DEMO_COLLABORATOR_PASSWORD:-}
       # Mailpit, ready for when the API sends emails (it has no SMTP setting yet).
       SMTP_HOST: mailpit
       SMTP_PORT: 1025
